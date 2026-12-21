@@ -8,3 +8,5 @@ node_modules/
 # Catatan proyek ditulis bebas (tidak diformat otomatis)
 *.md
 *.txt
+android/.gradle/
+android/**/build/

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Buku tidak digambar di balik bilah status dan navigasi. -->
+    <style name="AppTheme" parent="AppTheme.Dasar">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

@@ -98,7 +98,7 @@ window.WARBULA_CONTENT = {
       'icon': 'leaf'
     },
     {
-      'title': 'Latihan & refleksi',
+      'title': 'Latihan dan refleksi',
       'page': 46,
       'group': 'Belajar dan beraksi',
       'number': '12',
@@ -108,7 +108,7 @@ window.WARBULA_CONTENT = {
     {
       'title': 'Glosarium',
       'page': 54,
-      'group': 'Penutup',
+      'group': 'Kamus perjalanan',
       'number': ''
     },
     {
@@ -445,7 +445,7 @@ window.WARBULA_CONTENT = {
     },
     {
       'kind': 'article',
-      'label': 'Seni dan tradisi Ngawi',
+      'label': '07 · Penthul Melikan',
       'title': 'Penthul Melikan',
       'text':
         'Penthul Melikan merupakan kesenian bertopeng dari Dusun Melikan, Desa Tempuran, Kecamatan Paron, Kabupaten Ngawi.',
@@ -456,7 +456,7 @@ window.WARBULA_CONTENT = {
     },
     {
       'kind': 'article',
-      'label': 'Seni dan tradisi Ngawi',
+      'label': 'Penthul Melikan · topeng',
       'title': 'Topeng dan\nkekompakan',
       'text':
         'Topeng membantu membentuk penampilan khas Penthul Melikan. Penari perlu menyesuaikan geraknya dengan iringan dan penari lain.',
@@ -475,7 +475,7 @@ window.WARBULA_CONTENT = {
     },
     {
       'kind': 'article',
-      'label': 'Seni dan tradisi Ngawi',
+      'label': 'Penthul Melikan · aktivitas',
       'title': 'Catatan\npengamat seni',
       'text': 'Buat catatan singkat setelah mengamati Penthul Melikan.',
       'paragraphs': [
@@ -488,7 +488,7 @@ window.WARBULA_CONTENT = {
     },
     {
       'kind': 'article',
-      'label': 'Seni dan tradisi Ngawi',
+      'label': '08 · Keduk Beji',
       'title': 'Keduk Beji',
       'text':
         'Keduk Beji merupakan tradisi masyarakat di Desa Tawun, Kecamatan Kasreman, Kabupaten Ngawi. Kegiatan ini berkaitan dengan kawasan mata air Sendang Tawun.',
@@ -501,7 +501,7 @@ window.WARBULA_CONTENT = {
     },
     {
       'kind': 'article',
-      'label': 'Seni dan tradisi Ngawi',
+      'label': 'Keduk Beji · sumber air',
       'title': 'Merawat\nsumber air',
       'text':
         'Kata keduk berkaitan dengan kegiatan mengeruk atau membersihkan, sedangkan beji merujuk pada mata air.',
@@ -513,7 +513,7 @@ window.WARBULA_CONTENT = {
     },
     {
       'kind': 'article',
-      'label': 'Seni dan tradisi Ngawi',
+      'label': 'Keduk Beji · warga',
       'title': 'Warga dan\nSendang Tawun',
       'text':
         'Kawasan sendang menjadi ruang bertemunya warga. Dokumentasi kegiatan memperlihatkan keterlibatan masyarakat di sekitar sumber air.',
@@ -526,7 +526,7 @@ window.WARBULA_CONTENT = {
     },
     {
       'kind': 'article',
-      'label': 'Seni dan tradisi Ngawi',
+      'label': 'Keduk Beji · aktivitas',
       'title': 'Aksi kecil\nmenjaga air',
       'text': 'Kepedulian terhadap air dapat dimulai dari lingkungan rumah dan sekolah.',
       'paragraphs': [
@@ -538,18 +538,17 @@ window.WARBULA_CONTENT = {
     },
     {
       'kind': 'article',
-      'label': 'Seni dan tradisi Ngawi',
+      'label': '09 · Tari Orek-Orek',
       'title': 'Tari Orek-Orek',
       'text':
         'Tari Orek-Orek merupakan seni pertunjukan yang dikenal di Kabupaten Ngawi. Bentuk tari karya Sri Widajati dikembangkan dari kesenian Orek-Orek dan diperkenalkan pada 1981.',
-      'paragraphs': [],
       'image': './assets/orek-tiktok-frame.jpg',
       'imageAlt': 'Kelompok penari dengan busana merah dalam frame video Tari Orek-Orek',
       'imageCaption': 'Penampilan Tari Orek-Orek dalam video pengamatan.'
     },
     {
       'kind': 'article',
-      'label': 'Seni dan tradisi Ngawi',
+      'label': 'Tari Orek-Orek · gerak',
       'title': 'Gerak dan\niringan tari',
       'text':
         'Gerak Tari Orek-Orek mengikuti iringan musik. Dalam pertunjukan kelompok, penari memperhatikan tempo, arah hadap, dan hubungan dengan penari lain.',
@@ -570,7 +569,7 @@ window.WARBULA_CONTENT = {
     },
     {
       'kind': 'article',
-      'label': 'Seni dan tradisi Ngawi',
+      'label': 'Tari Orek-Orek · aktivitas',
       'title': 'Mengenali\nciri pertunjukan',
       'text': 'Bandingkan hasil pengamatanmu terhadap Penthul Melikan dan Tari Orek-Orek.',
       'paragraphs': [
@@ -593,7 +592,7 @@ window.WARBULA_CONTENT = {
     },
     {
       'kind': 'article',
-      'label': '10 · Beragam bentuk',
+      'label': '10 · Membandingkan warisan',
       'title': 'Temukan\npersamaan dan bedanya',
       'text':
         'Tempat sejarah: Museum Trinil dan rumah Dr. Radjiman menyimpan benda untuk dipelajari, Benteng Van den Bosch adalah peninggalan masa kolonial, dan Monumen Soerjo menjadi tanda peringatan.',
@@ -655,7 +654,7 @@ window.WARBULA_CONTENT = {
     },
     {
       'kind': 'chapter',
-      'label': 'Latihan dan refleksi',
+      'label': 'Belajar dan beraksi',
       'title': 'Seberapa jauh\nkita menjelajah?',
       'icon': 'book',
       'number': '12',
@@ -936,34 +935,49 @@ window.WARBULA_CONTENT = {
     },
     {
       'kind': 'references',
-      'label': 'Daftar pustaka · 2 dari 16',
-      'title': 'Kredit\npendukung buku',
+      'title': 'Peta Ngawi:\nsumber gambar',
       'entries': [
         {
-          'type': 'HALAMAN ASAL FOTO',
-          'title': 'Tugu Kartonyono',
+          'type': 'PETA DARING',
+          'title': 'Informasi Tata Ruang Kabupaten Ngawi',
           'text':
-            'Wikipedia bahasa Indonesia. Halaman rujukan untuk menemukan foto pendukung yang diberikan pengguna. Diakses 15 November 2026.',
-          'url': 'https://id.wikipedia.org/wiki/Tugu_Kartonyono',
-          'linkLabel': 'Artikel Wikipedia'
+            'ArcGIS Online, item 468646802a404cc08d45b1993d24a3eb; pemilik akun kiaraputri. Tangkapan layar disediakan pengguna. Atribusi peta dasar: Earthstar Geographics; platform Esri. Diakses 15 November 2026.',
+          'url': 'https://www.arcgis.com/apps/mapviewer/index.html?webmap=468646802a404cc08d45b1993d24a3eb',
+          'linkLabel': 'Buka peta ArcGIS'
         },
         {
-          'type': 'LOGO DAN ILUSTRASI',
-          'title': 'Identitas visual WARBULA',
+          'type': 'PENYAJIAN PETA',
+          'title': 'Tampilan wilayah utuh',
           'text':
-            'Logo Kabupaten Ngawi dan STKIP Modern Ngawi disediakan oleh penyusun. Ilustrasi sampul dan maskot dibuat dengan bantuan AI, bersifat konseptual, dan bukan dokumentasi lokasi sebenarnya.',
+            'Gambar tidak dipotong. Pembaca dapat membuka tampilan terpisah untuk memperbesar nama kecamatan. Metadata item tidak mencantumkan lisensi pemakaian ulang.',
           'url': '',
-          'linkLabel': ''
+          'linkLabel': 'Buka sumber'
+        }
+      ],
+      'label': 'Daftar pustaka · 2 dari 16'
+    },
+    {
+      'kind': 'references',
+      'title': 'Peta Ngawi:\ndata wilayah',
+      'entries': [
+        {
+          'type': 'WILAYAH ADMINISTRASI',
+          'title': 'Daftar kecamatan dan kelurahan di Kabupaten Ngawi',
+          'text':
+            'Wikipedia bahasa Indonesia. Acuan daftar 19 kecamatan, 4 kelurahan, 213 desa, dan luas 1.395,80 km². Diakses 15 November 2026.',
+          'url': 'https://id.wikipedia.org/wiki/Daftar_kecamatan_dan_kelurahan_di_Kabupaten_Ngawi',
+          'linkLabel': 'Buka sumber'
         },
         {
-          'type': 'ANIMASI BUKU',
-          'title': 'StPageFlip 2.0.7',
+          'type': 'DATA KEPENDUDUKAN',
+          'title': 'Rilis Data Kependudukan Ngawi',
           'text':
-            'Oleg Litovski (Nodlik). Mesin animasi halaman; lisensi MIT. Salinan lisensi disertakan dalam folder assets/vendor.',
-          'url': 'https://github.com/Nodlik/StPageFlip',
-          'linkLabel': 'Repositori StPageFlip'
+            'Disdukcapil Kabupaten Ngawi (2026). Rilis DKB Semester I 2026: 912.783 jiwa. Unggahan @disdukcapil_ngawi, berdasarkan tangkapan layar pengguna. Tautan unggahan belum tersedia.',
+          'url': 'https://www.instagram.com/disdukcapil_ngawi/',
+          'linkLabel': 'Akun Disdukcapil Ngawi'
         }
-      ]
+      ],
+      'label': 'Daftar pustaka · 3 dari 16'
     },
     {
       'kind': 'references',
@@ -987,7 +1001,7 @@ window.WARBULA_CONTENT = {
           'linkLabel': 'Buka sumber'
         }
       ],
-      'label': 'Daftar pustaka · 3 dari 16'
+      'label': 'Daftar pustaka · 4 dari 16'
     },
     {
       'kind': 'references',
@@ -1012,7 +1026,7 @@ window.WARBULA_CONTENT = {
           'linkLabel': 'Buka sumber'
         }
       ],
-      'label': 'Daftar pustaka · 4 dari 16'
+      'label': 'Daftar pustaka · 5 dari 16'
     },
     {
       'kind': 'references',
@@ -1033,29 +1047,6 @@ window.WARBULA_CONTENT = {
             'Gambar 1 (hlm. 114) dan Gambar 2 (hlm. 115) dari artikel Wangi dkk. (2026), berlabel dokumen pribadi. Diekstrak dari PDF pengguna dan diperkecil tanpa memotong isi. Artikel mencantumkan lisensi CC-BY.',
           'url': 'https://doi.org/10.22437/jejak.v6i1.55086',
           'linkLabel': 'Buka sumber'
-        }
-      ],
-      'label': 'Daftar pustaka · 5 dari 16'
-    },
-    {
-      'kind': 'references',
-      'title': 'Data wilayah Ngawi',
-      'entries': [
-        {
-          'type': 'WILAYAH ADMINISTRASI',
-          'title': 'Daftar kecamatan dan kelurahan di Kabupaten Ngawi',
-          'text':
-            'Wikipedia bahasa Indonesia. Acuan daftar 19 kecamatan, 4 kelurahan, 213 desa, dan luas 1.395,80 km². Diakses 15 November 2026.',
-          'url': 'https://id.wikipedia.org/wiki/Daftar_kecamatan_dan_kelurahan_di_Kabupaten_Ngawi',
-          'linkLabel': 'Buka sumber'
-        },
-        {
-          'type': 'DATA KEPENDUDUKAN',
-          'title': 'Rilis Data Kependudukan Ngawi',
-          'text':
-            'Disdukcapil Kabupaten Ngawi (2026). Rilis DKB Semester I 2026: 912.783 jiwa. Unggahan @disdukcapil_ngawi, berdasarkan tangkapan layar pengguna. Tautan unggahan belum tersedia.',
-          'url': 'https://www.instagram.com/disdukcapil_ngawi/',
-          'linkLabel': 'Akun Disdukcapil Ngawi'
         }
       ],
       'label': 'Daftar pustaka · 6 dari 16'
@@ -1108,7 +1099,7 @@ window.WARBULA_CONTENT = {
     },
     {
       'kind': 'references',
-      'title': 'Sumber Radjiman',
+      'title': 'Radjiman:\nsumber bacaan',
       'entries': [
         {
           'type': 'PENELITIAN PEMBELAJARAN',
@@ -1208,7 +1199,7 @@ window.WARBULA_CONTENT = {
     },
     {
       'kind': 'references',
-      'title': 'Sendang Tawun:\nkredit foto',
+      'title': 'Keduk Beji:\nkredit foto',
       'entries': [
         {
           'type': 'DOKUMENTASI FOTO',
@@ -1257,29 +1248,6 @@ window.WARBULA_CONTENT = {
     },
     {
       'kind': 'references',
-      'title': 'Peta Ngawi:\nsumber gambar',
-      'entries': [
-        {
-          'type': 'PETA DARING',
-          'title': 'Informasi Tata Ruang Kabupaten Ngawi',
-          'text':
-            'ArcGIS Online, item 468646802a404cc08d45b1993d24a3eb; pemilik akun kiaraputri. Tangkapan layar disediakan pengguna. Atribusi peta dasar: Earthstar Geographics; platform Esri. Diakses 15 November 2026.',
-          'url': 'https://www.arcgis.com/apps/mapviewer/index.html?webmap=468646802a404cc08d45b1993d24a3eb',
-          'linkLabel': 'Buka peta ArcGIS'
-        },
-        {
-          'type': 'PENYAJIAN PETA',
-          'title': 'Tampilan wilayah utuh',
-          'text':
-            'Gambar tidak dipotong. Pembaca dapat membuka tampilan terpisah untuk memperbesar nama kecamatan. Metadata item tidak mencantumkan lisensi pemakaian ulang.',
-          'url': '',
-          'linkLabel': 'Buka sumber'
-        }
-      ],
-      'label': 'Daftar pustaka · 15 dari 16'
-    },
-    {
-      'kind': 'references',
       'title': 'Foto dan video\npengamatan',
       'entries': [
         {
@@ -1307,7 +1275,38 @@ window.WARBULA_CONTENT = {
           'linkLabel': 'Buka video'
         }
       ],
-      'label': 'Daftar pustaka · 16 dari 16'
+      'label': 'Daftar pustaka · 15 dari 16'
+    },
+    {
+      'kind': 'references',
+      'label': 'Daftar pustaka · 16 dari 16',
+      'title': 'Kredit\npendukung buku',
+      'entries': [
+        {
+          'type': 'HALAMAN ASAL FOTO',
+          'title': 'Tugu Kartonyono',
+          'text':
+            'Wikipedia bahasa Indonesia. Halaman rujukan untuk menemukan foto pendukung yang diberikan pengguna. Diakses 15 November 2026.',
+          'url': 'https://id.wikipedia.org/wiki/Tugu_Kartonyono',
+          'linkLabel': 'Artikel Wikipedia'
+        },
+        {
+          'type': 'LOGO DAN ILUSTRASI',
+          'title': 'Identitas visual WARBULA',
+          'text':
+            'Logo Kabupaten Ngawi dan STKIP Modern Ngawi disediakan oleh penyusun. Ilustrasi sampul dan maskot dibuat dengan bantuan AI, bersifat konseptual, dan bukan dokumentasi lokasi sebenarnya.',
+          'url': '',
+          'linkLabel': ''
+        },
+        {
+          'type': 'ANIMASI BUKU',
+          'title': 'StPageFlip 2.0.7',
+          'text':
+            'Oleg Litovski (Nodlik). Mesin animasi halaman; lisensi MIT. Salinan lisensi disertakan dalam folder assets/vendor.',
+          'url': 'https://github.com/Nodlik/StPageFlip',
+          'linkLabel': 'Repositori StPageFlip'
+        }
+      ]
     },
     {
       'kind': 'closing',
@@ -1321,6 +1320,5 @@ window.WARBULA_CONTENT = {
       'text': 'Warisan Budaya Lokal',
       'note': 'Mengenal, menghargai, melestarikan.'
     }
-  ],
-  'edition': 'menu-3'
+  ]
 };

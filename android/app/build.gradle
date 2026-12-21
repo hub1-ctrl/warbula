@@ -1,0 +1,43 @@
+apply plugin: 'com.android.application'
+
+// Isi buku diambil langsung dari WARBULA-Buku-Navigasi setiap build,
+// dengan daftar file yang sama seperti yang terbit di GitHub Pages.
+def isiBuku = layout.buildDirectory.dir('generated/buku')
+def salinBuku = tasks.register('salinBuku', Sync) {
+    from(rootProject.file('../WARBULA-Buku-Navigasi')) {
+        include 'index.html', 'content.js', 'css/**', 'js/**', 'assets/**'
+        into 'book'
+    }
+    into isiBuku
+}
+
+android {
+    namespace 'id.warbula.ngawi'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'id.warbula.ngawi'
+        minSdk 26
+        targetSdk 35
+        versionCode 3
+        versionName '2.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Kunci debug lokal, sama dengan APK 1.1, supaya bisa dipasang menimpa versi lama.
+            signingConfig signingConfigs.debug
+        }
+    }
+    sourceSets.main.assets.srcDir isiBuku
+}
+
+preBuild.dependsOn salinBuku
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.webkit:webkit:1.14.0'
+}
