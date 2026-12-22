@@ -138,7 +138,7 @@ function init() {
     else if (p.kind === 'quiz')
       h += `<h2>${title(p.title)}</h2><div class="quiz-pair">${p.questions.map(q => `<section class="quiz-card" data-question="${escape(q.id)}"><h3>${escape(q.prompt)}</h3><div class="quiz-options" role="group" aria-label="${escape(q.prompt)}">${q.options.map((opt, n) => `<button type="button" class="quiz-option" data-choice="${n}" aria-pressed="false"><span>${String.fromCharCode(65 + n)}</span>${escape(opt)}</button>`).join('')}</div><button type="button" class="quiz-check" data-check="${escape(q.id)}">Periksa</button><p class="quiz-feedback" role="status" aria-live="polite">Pilih satu jawaban, lalu periksa.</p></section>`).join('')}</div>`;
     else if (p.kind === 'quiz-summary')
-      h += `<h2>${title(p.title)}</h2><p class="quiz-summary-intro">${escape(p.text)}</p><div class="quiz-score" role="status" aria-live="polite"></div><div class="quiz-review"></div><button type="button" class="quiz-reset" data-reset-quiz>Ulangi latihan</button><p class="quiz-privacy">Hasil hanya berlaku selama buku ini terbuka. Memuat ulang halaman akan menghapus jawaban.</p>`;
+      h += `<h2>${title(p.title)}</h2><p class="quiz-summary-intro">${escape(p.text)}</p><div class="quiz-score" role="status" aria-live="polite"></div><div class="quiz-review"></div><button type="button" class="quiz-reset" data-reset-quiz>Ulangi latihan</button><p class="quiz-privacy">Jawabanmu tersimpan di perangkat ini. Tekan Ulangi latihan untuk menghapusnya.</p>`;
     else if (p.kind === 'glossary')
       h += `<h2>${title(p.title)}</h2><dl class="glossary-list">${p.entries.map(e => `<div><dt>${escape(e.term)}</dt><dd>${escape(e.definition)}</dd></div>`).join('')}</dl>`;
     else if (p.kind === 'map')
@@ -161,7 +161,7 @@ function init() {
     return `<div class="page-body${p.kind === 'quiz' ? ' quiz-page' : ''}">${h}</div>` + footer(i);
   }
 
-  // Learning progress is kept in memory for this reading session only.
+  // Kemajuan kuis; disimpan ke localStorage oleh quizSave().
   const quizQuestions = pages.flatMap((p, index) =>
       (p.questions || []).map(q => ({ ...q, page: index + 1 }))
     ),
@@ -265,7 +265,8 @@ function init() {
 
   /* Sesi 9: hasil kuis tersimpan + rekor terbaik */
   const QK = 'warbula-quiz',
-    QB = 'warbula-quiz-best';
+    QB = 'warbula-quiz-best',
+    QS = 'warbula-quiz-selesai';
   function quizBest() {
     try {
       const n = Number(localStorage.getItem(QB));
@@ -278,9 +279,10 @@ function init() {
     const total = quizQuestions.length,
       st = [...quizProgress.values()].filter(s => s.checked),
       ok = st.filter(s => s.correct).length;
-    if (st.length === total && ok > quizBest()) {
+    if (st.length === total) {
       try {
-        localStorage.setItem(QB, String(ok));
+        localStorage.setItem(QS, '1');
+        if (ok > quizBest()) localStorage.setItem(QB, String(ok));
       } catch {}
     }
     const best = quizBest();
@@ -1156,7 +1158,7 @@ function init() {
   // Panel samping sampul (desktop): ringkasan isi buku + pintasan ke tur peta, kuis, dan pencarian.
   coverScene.insertAdjacentHTML(
     'beforeend',
-    `<aside class="cover-aside left" id="asideLeft" hidden aria-label="Isi buku"><p class="aside-label">Di dalam buku</p><ul><li><b>${chapters.filter(c => c.number).length} bab</b><span>dari sejarah Ngawi sampai cara merawat warisan</span></li><li><b>Peta 19 kecamatan</b><span>ketuk untuk menemukan bab di sekitarnya</span></li><li><b>Kuis ${quizQuestions.length} soal</b><span>dengan gelar dan kartu penjelajah</span></li><li><b>Bisa dibacakan</b><span>dengarkan lewat tombol speaker di atas</span></li></ul></aside><aside class="cover-aside right" id="asideRight" hidden aria-label="Mulai cepat"><p class="aside-label">Mulai cepat</p><button type="button" data-aside="tour"><b>Tur peta Ngawi</b><span>5 perhentian bab berlokasi →</span></button><button type="button" data-aside="quiz"><b>Uji pengetahuan</b><span>langsung ke latihan →</span></button><button type="button" data-aside="timeline"><b>Lini masa</b><span>11 peristiwa dari naskah →</span></button><button type="button" data-aside="search"><b>Cari di buku</b><span>mis. fosil, Radjiman →</span></button></aside>`
+    `<aside class="cover-aside left" id="asideLeft" hidden aria-label="Isi buku"><p class="aside-label">Di dalam buku</p><ul><li><b>${chapters.filter(c => c.number).length} bab</b><span>dari sejarah Ngawi sampai cara merawat warisan</span></li><li><b>Peta 19 kecamatan</b><span>ketuk untuk menemukan bab di sekitarnya</span></li><li><b>Kuis ${quizQuestions.length} soal</b><span>dengan gelar dan kartu penjelajah</span></li><li><b>Bisa dibacakan</b><span>dengarkan lewat tombol speaker di atas</span></li></ul></aside><aside class="cover-aside right" id="asideRight" hidden aria-label="Mulai cepat"><p class="aside-label">Mulai cepat</p><button type="button" data-aside="tour"><b>Tur peta Ngawi</b><span>6 perhentian bab berlokasi →</span></button><button type="button" data-aside="quiz"><b>Uji pengetahuan</b><span>langsung ke latihan →</span></button><button type="button" data-aside="timeline"><b>Lini masa</b><span>11 peristiwa dari naskah →</span></button><button type="button" data-aside="search"><b>Cari di buku</b><span>mis. fosil, Radjiman →</span></button></aside>`
   );
   function updateCoverAside() {
     const on = current === 0 && !book.classList.contains('portrait') && innerWidth >= 1100,
@@ -1217,7 +1219,7 @@ function init() {
         y: '1945',
         t: 'BPUPK membahas kemerdekaan',
         x: 'Dr. Radjiman Wedyodiningrat dikenal sebagai ketua BPUPK, badan yang membahas persiapan kemerdekaan Indonesia pada 1945.',
-        p: 22
+        p: 23
       },
       {
         y: '11 November 1948',
@@ -1241,7 +1243,7 @@ function init() {
         y: '1981',
         t: 'Tari Orek-Orek diperkenalkan',
         x: 'Bentuk tari karya Sri Widajati dikembangkan dari kesenian Orek-Orek dan diperkenalkan pada 1981.',
-        p: 33
+        p: 35
       },
       {
         y: '31 Desember 1986',
@@ -1374,13 +1376,10 @@ function init() {
       .map((o, k) => `<button type="button" data-k="${k}">${escape(gsCap(o.p))}</button>`)
       .join('');
   }
-  const gsCh = p => String(p.label || '').split(' ')[0];
+  const gsCh = x => chapterRange(x.i).start;
   function gsDecoys(c, sh) {
     const ok = sh((gsM === 't' ? termPool : gsPool).filter(x => gsCap(x.p) !== gsCap(c.p)));
-    return [...ok.filter(x => gsCh(x.p) !== gsCh(c.p)), ...ok.filter(x => gsCh(x.p) === gsCh(c.p))].slice(
-      0,
-      2
-    );
+    return [...ok.filter(x => gsCh(x) !== gsCh(c)), ...ok.filter(x => gsCh(x) === gsCh(c))].slice(0, 2);
   }
   function gsStart(m) {
     gsM = m === 't' || m === 'w' ? m : 'p';
@@ -1390,17 +1389,22 @@ function init() {
         .sort((m, n) => m[0] - n[0])
         .map(x => x[1]);
     if (gsM === 'w') {
-      const used = new Set();
-      gsQ = [];
-      for (const x of sh(tlEvents)) {
-        const y = sh(tlEvents).find(z => z !== x && Math.abs(z.k - x.k) >= 5 && !used.has(z));
-        if (!y) continue;
-        used.add(x);
-        used.add(y);
-        const [e, l] = x.k < y.k ? [x, y] : [y, x],
-          w = v => ({ p: { term: v.t, y: v.y }, i: v.p }),
-          c = w(e);
-        gsQ.push({ c, o: sh([c, w(l)]) });
+      // Tiap peristiwa dipakai sekali. Pasangan acak bisa buntu sebelum 5 soal, jadi diacak ulang.
+      for (let coba = 0; coba < 50; coba++) {
+        const used = new Set();
+        gsQ = [];
+        for (const x of sh(tlEvents)) {
+          if (used.has(x)) continue;
+          const y = sh(tlEvents).find(z => z !== x && Math.abs(z.k - x.k) >= 5 && !used.has(z));
+          if (!y) continue;
+          used.add(x);
+          used.add(y);
+          const [e, l] = x.k < y.k ? [x, y] : [y, x],
+            w = v => ({ p: { term: v.t, y: v.y }, i: v.p }),
+            c = w(e);
+          gsQ.push({ c, o: sh([c, w(l)]) });
+          if (gsQ.length === 5) break;
+        }
         if (gsQ.length === 5) break;
       }
     } else
@@ -1409,6 +1413,7 @@ function init() {
         .map(c => ({ c, o: sh([c, ...gsDecoys(c, sh)]) }));
     gsN = 0;
     gsS = 0;
+    $('#gsNext').onclick = gsNextOrig; // layar hasil menggantinya dengan Main lagi
     galleryDialog.close();
     gsShow();
     if (!gsD.open) gsD.showModal();
@@ -1489,10 +1494,7 @@ function init() {
               ? 'Baca Glosarium dulu, lalu coba lagi.'
               : 'Jelajahi galeri dulu, lalu coba lagi.');
     $('#gsNext').textContent = '↻ Main lagi';
-    $('#gsNext').onclick = () => {
-      $('#gsNext').onclick = gsNextOrig;
-      gsStart(gsM);
-    };
+    $('#gsNext').onclick = () => gsStart(gsM);
     $('#gsGo').hidden = true;
   };
   const gsNextOrig = $('#gsNext').onclick;
@@ -1556,7 +1558,7 @@ function init() {
       { i: '👣', n: 'Langkah Pertama', d: 'Selesaikan 1 bab (dapat cap paspor)', ok: cap >= 1 },
       { i: '🧭', n: 'Separuh Jalan', d: `Kumpulkan 6 dari ${stampTotal} cap paspor`, ok: cap >= 6 },
       { i: '🏅', n: 'Paspor Penuh', d: `Kumpulkan semua ${stampTotal} cap paspor`, ok: cap >= stampTotal },
-      { i: '📝', n: 'Penjawab Kuis', d: 'Periksa semua soal kuis', ok: qb > 0 },
+      { i: '📝', n: 'Penjawab Kuis', d: 'Periksa semua soal kuis', ok: qb > 0 || lsNum(QS) >= 1 },
       { i: '🎓', n: 'Kuis Sempurna', d: `Jawab benar ${qt} dari ${qt} soal`, ok: qt > 0 && qb >= qt },
       {
         i: '📷',

@@ -24,7 +24,13 @@ saatSiap(app => {
     ['Kendal', 36.5, 83.5]
   ];
 
-  const mapChapters = { Kedunggalar: ['03', '05'], Ngawi: ['04'], Paron: ['07'], Kasreman: ['08'] };
+  const mapChapters = {
+    Kedunggalar: ['03', '05'],
+    Ngawi: ['04'],
+    Widodaren: ['06'],
+    Paron: ['07'],
+    Kasreman: ['08']
+  };
 
   const chapterByNumber = n => app.chapters.find(c => c.number === n);
 
@@ -33,6 +39,7 @@ saatSiap(app => {
     ['03', 'Kedunggalar', -1.6],
     ['04', 'Ngawi', 0],
     ['05', 'Kedunggalar', 1.6],
+    ['06', 'Widodaren', 0],
     ['07', 'Paron', 0],
     ['08', 'Kasreman', 0]
   ];
@@ -88,7 +95,7 @@ saatSiap(app => {
       tourIndex = -1;
       drawRoute(-1);
       $('#mapInfo').innerHTML =
-        '<b>Tur selesai.</b><span>Kamu sudah melihat semua lokasi bab di peta. Ketuk kecamatan mana pun untuk menjelajah lebih jauh.</span><div class="map-links"><button type="button" class="ghost" data-tour="start">↻ Ulangi tur</button></div>';
+        '<b>Tur selesai.</b><span>Kamu sudah melihat semua lokasi bab yang ada di peta. Ketuk kecamatan mana pun untuk menjelajah lebih jauh.</span><div class="map-links"><button type="button" class="ghost" data-tour="start">↻ Ulangi tur</button></div>';
     }
   }
 
@@ -119,8 +126,7 @@ saatSiap(app => {
       .querySelectorAll('.map-spot')
       .forEach(b => b.classList.toggle('active', b.dataset.district === name));
     if (!name) {
-      info.innerHTML =
-        '<b>Ketuk kecamatan</b> <span>untuk melihat bab yang terkait. Penanda hijau bernomor menunjukkan lokasi bab.</span> <button type="button" class="tour-start" data-tour="start">▶ Mulai tur 5 perhentian</button>';
+      info.innerHTML = `<b>Ketuk kecamatan</b> <span>untuk melihat bab yang terkait. Penanda hijau bernomor menunjukkan lokasi bab.</span> <button type="button" class="tour-start" data-tour="start">▶ Mulai tur ${tourStops.length} perhentian</button>`;
       return;
     }
     const nums = mapChapters[name] || [];

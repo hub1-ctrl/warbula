@@ -677,11 +677,13 @@ Susulan (komentar pemilik di artifact): kotak di logo sampul mode gelap. assets/
 
 - Sesi 130 (permintaan pemilik: video TikTok untuk Monumen Soerjo dan Museum Radjiman, konsep seperti video Tari Orek-Orek): dua halaman "Ruang pengamatan" baru (kind video, platform tiktok, videoUrl): "Mengamati Monumen Soerjo" (TikTok @moch_dzikry 7710895073403227400) setelah "Peristiwa yang dikenang", dan "Mengamati Rumah Radjiman" (7711124636267810056) setelah "Benda sederhana, cerita berharga". Kalimat pengantar hanya memakai fakta yang sudah ada di naskah (patung tiga tokoh, alas segi lima, relief; patung, perabot, alat rumah tangga, benda pusaka) dan ajakan mengamati berupa pertanyaan, karena isi video tidak diperiksa. Pemutar: inti.js memilih tiktok.com/player/v1/<id> (dialog .tegak 9:16) atau YouTube; tautan cadangan "buka video di TikTok"; kartu video bertuliskan "Video TikTok". Kedua video dicantumkan di Daftar pustaka 16 dari 16 (judul jadi "Foto dan video pengamatan"). Total halaman 72 -> 74; nomor halaman bab 06 dst. dan readPage kuis digeser dan dicek menunjuk halaman yang benar. Semua halaman baru muat tanpa pengecilan (HP 360/390, desktop). Perilaku 48/48; tata letak 11 ukuran tanpa gulir. Catatan: halaman terakhir pembaca lama (localStorage) bisa bergeser 1-2 halaman sekali. Cache: menu-163.
 
+- Pemeriksaan logika (22 Desember 2026): (1) tombol Berikutnya tidak lagi mengulang permainan setelah ganti mode dari layar hasil; (2) Mana Lebih Dulu tidak mengulang peristiwa; (3) Lini Masa: BPUPK ke hlm 23, Tari Orek-Orek ke hlm 35; (4) lencana Penjawab Kuis terbuka walau semua jawaban salah (localStorage `warbula-quiz-selesai`); (5) keterangan penyimpanan jawaban kuis dibetulkan; (6) Peta: Bab 06 di Widodaren, tur menjadi 6 perhentian; (7) pengecoh Tebak Foto diambil dari bab lain. Uji perilaku ditambah 10. APK 2.0.1. Cache: menu-164.
+
 ## Aturan konsep (dari pemilik proyek)
 - Tanpa login: tidak ada halaman login/akun; pembaca perorangan langsung membaca. Semua fitur harus jalan tanpa login (data disimpan di localStorage). Tercatat juga di HANDOFF-PROMPT.md.
 
 ## Catatan teknis
-- Cache-busting: query ?v=menu-N di index.html (terakhir menu-163). Naikkan tiap rilis.
+- Cache-busting: query ?v=menu-N di index.html (terakhir menu-164). Naikkan tiap rilis.
 - Tes lokal: `python3 -m http.server` di folder proyek, uji dengan Playwright (HP 390x780, desktop 1366x768).
 - Artifact: `python3 build_single.py WARBULA-Buku-Navigasi /mnt/user-data/outputs/warbula.html`, lalu publish file itu dengan url artifact sesi 8.
 - Aturan tata letak: baca ATURAN-TATA-LETAK.md; isi tiap halaman harus muat tanpa terpotong.

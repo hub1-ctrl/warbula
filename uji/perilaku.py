@@ -159,6 +159,49 @@ try:
         cek('Kartu Hafalan terbuka', pg.evaluate("document.getElementById('cardDialog').open"), errs[:1])
         ctx.close()
 
+        # --- Permainan, lini masa, kuis, peta (perbaikan menu-164) ---
+        ctx, pg, errs = buka(b, 1366, 768, False)
+        r = pg.evaluate('''()=>{const q=s=>document.querySelector(s);
+          q('#guessStart').click();for(let i=0;i<5;i++){q('#gsOpts button').click();q('#gsNext').click()}
+          const hasil=q('#gsTitle').textContent;q('#gsNext').click();const ulang=q('#gsStep').textContent;
+          for(let i=0;i<5;i++){q('#gsOpts button').click();q('#gsNext').click()}
+          q('#gsClose').click();q('#termStart').click();q('#gsOpts button').click();q('#gsNext').click();
+          const lanjut=q('#gsStep').textContent;q('#gsClose').click();return [hasil,ulang,lanjut]}''')
+        cek('Permainan: Main lagi memulai dari soal 1', r[0].startswith('Skor') and '1 dari 5' in r[1], r)
+        cek('Permainan: ganti mode setelah hasil tetap maju ke soal 2', 'Tebak Istilah · 2 dari 5' in r[2], r[2])
+        r = pg.evaluate('''()=>{const q=s=>document.querySelector(s);let ganda=0,kurang=0;
+          for(let k=0;k<200;k++){q('#tlPlay').click();const n=+q('#gsStep').textContent.match(/dari (\\d+)/)[1],l=[];if(n!==5)kurang++;
+            for(let i=0;i<n;i++){[...q('#gsOpts').children].forEach(x=>l.push(x.textContent));q('#gsOpts button').click();if(i<n-1)q('#gsNext').click()}
+            if(new Set(l).size<l.length)ganda++;q('#gsClose').click()}return [ganda,kurang]}''')
+        cek('Mana Lebih Dulu: 200 permainan, 5 soal, tanpa peristiwa berulang', r == [0, 0], r)
+        r = pg.evaluate('''()=>{const P=WARBULA_CONTENT.pages,bab=i=>{let s=0;__app.chapters.forEach(c=>{if(c.page-1<=i)s=c.page});return s},
+          foto=P.map((p,i)=>({p,i})).filter(({p})=>p.image);let sama=0;const q=s=>document.querySelector(s);
+          for(let k=0;k<60;k++){q('#guessStart').click();for(let i=0;i<5;i++){
+            const b=[...q('#gsOpts').children].map(x=>bab(foto.find(({p})=>(p.imageCaption||p.caption)===x.textContent).i));
+            q('#gsOpts button').click();const k0=[...q('#gsOpts').children].findIndex(x=>x.classList.contains('ok'));
+            if(b.filter(x=>x===b[k0]).length>1)sama++;if(i<4)q('#gsNext').click()}q('#gsClose').click()}return sama}''')
+        cek('Tebak Foto: pengecoh dari bab lain', r == 0, r)
+        r = pg.evaluate('''()=>{document.getElementById('timelineButton').click();
+          const l=[...document.querySelectorAll('#tlList li')].map(li=>{const y=li.querySelector('.tl-year').textContent.split('–')[0],i=+li.querySelector('[data-tl]').dataset.tl;
+            return JSON.stringify(WARBULA_CONTENT.pages[i]).includes(y)?0:y+' hlm '+i}).filter(Boolean);
+          document.getElementById('tlClose').click();return l}''')
+        cek('Lini Masa: tiap tombol membuka halaman yang memuat tahunnya', r == [], r)
+        r = pg.evaluate('''()=>{WARBULA_CONTENT.pages.flatMap(p=>p.questions||[]).forEach(q=>{const c=document.querySelector(`[data-question="${q.id}"]`);
+            c.querySelector(`[data-choice="${(q.answer+1)%q.options.length}"]`).click();c.querySelector('[data-check]').click()});
+          const l=()=>__app.badgeList().find(b=>b.n==='Penjawab Kuis').ok,a=l();document.querySelector('[data-reset-quiz]').click();return [a,l()]}''')
+        cek('Lencana Penjawab Kuis terbuka walau semua salah, dan tetap ada setelah diulang', r == [True, True], r)
+        pg.evaluate("document.querySelector('[data-question=trinil] [data-choice=\"1\"]').click();document.querySelector('[data-question=trinil] [data-check]').click()")
+        pg.reload(); pg.wait_for_timeout(1500)
+        cek('Kuis: jawaban tersimpan setelah muat ulang, keterangannya sesuai', pg.evaluate("document.querySelector('.quiz-score b').textContent==='1' && document.querySelector('.quiz-privacy').textContent.includes('tersimpan')"))
+        r = pg.evaluate('''()=>{document.querySelector('[data-open-map]').click();const t=document.querySelector('.tour-start').textContent;
+          document.querySelector('[data-district=Widodaren]').click();return [t,document.getElementById('mapInfo').textContent]}''')
+        cek('Peta: Widodaren menampilkan Bab 06', '06 ·' in r[1], r[1])
+        r2 = pg.evaluate('''()=>{const q=s=>document.querySelector(s);q('[data-district=Pitu]').click();
+          return document.querySelectorAll('.map-spot.has-chapter').length}''')
+        cek('Peta: tur 6 perhentian, 5 kecamatan berpenanda', '6 perhentian' in r[0] and r2 == 5, [r[0], r2])
+        cek('Permainan/kuis/peta: tanpa error JS', not errs, errs[:2])
+        ctx.close()
+
         # --- Lencana: baca seluruh bab 1 -> notifikasi muncul tanpa menunggu lama ---
         ctx, pg, errs = buka(b, 390, 844, True)
         pg.evaluate("document.querySelector('#cvPill').click()"); pg.wait_for_timeout(1200)

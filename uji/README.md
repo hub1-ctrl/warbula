@@ -9,7 +9,7 @@ pip install playwright pillow
 python -m playwright install chromium
 ```
 
-Pakai (dari folder `warbula`). Uji interaksi: `python uji/perilaku.py` (24 pemeriksaan, ~1 menit).
+Pakai (dari folder `warbula`). Uji interaksi: `python uji/perilaku.py` (58 pemeriksaan, ~2 menit).
 
 Screenshot:
 
